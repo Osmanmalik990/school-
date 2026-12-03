@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>City Generation School | Gulshan-e-Iqbal, Karachi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F8FC;--surface:#FFFFFF;--ink:#10203A;--muted:#52627C;--navy:#0E1F3E;--on-navy:#EAF0FA;--amber:#FFB400;--mint:#17A99B;--line:#D9E1EE;--hf:'Sora','Segoe UI',sans-serif;--bf:'Nunito Sans','Segoe UI',sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1426;--surface:#12213A;--ink:#E8EEF9;--muted:#9FB0CB;--navy:#060E1E;--line:#243656;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1426;--surface:#12213A;--ink:#E8EEF9;--muted:#9FB0CB;--navy:#060E1E;--line:#243656;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--bf)}
+h1,h2,h3{font-family:var(--hf);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800}
+h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--on-navy);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.05rem var(--hf);text-decoration:none}
+.logo{width:34px;height:34px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:8px 14px;border-radius:8px;font-weight:600;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.1)}
+nav a[aria-current="page"]{background:var(--amber);color:#1a1200}
+.page{display:none}.page.on{display:block}
+.hero{background:var(--navy);color:var(--on-navy);position:relative;overflow:hidden;padding:72px 0 0}
+.hero p{font-size:1.15rem;color:#C5D2E8}
+.hero .wrap{position:relative;z-index:2;padding-bottom:150px}
+.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;z-index:1}
+.btn{display:inline-block;background:var(--amber);color:#1a1200;font:700 1rem var(--hf);padding:14px 24px;border-radius:10px;text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border:2px solid currentColor;margin-left:8px}
+section{padding:64px 0}
+.alt-bg{background:var(--surface);border-block:1px solid var(--line)}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.alt-bg .card{background:var(--bg)}
+.card .tag{display:inline-block;font-weight:700;font-size:.85rem;color:var(--mint);margin-bottom:6px}
+.stats{display:flex;flex-wrap:wrap;gap:32px;margin-top:28px}
+.stats b{display:block;font:800 1.9rem var(--hf);color:var(--amber)}
+.stats span{font-size:.9rem;color:#C5D2E8}
+.two{display:grid;gap:40px;grid-template-columns:1fr 1fr;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}nav a{padding:7px 10px}}
+.ai{background:var(--navy);color:var(--on-navy)}
+.ai p{color:#C5D2E8}
+.ai .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.ladder{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ladder li{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.ladder strong{font-family:var(--hf)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.85rem;margin:0 6px 6px 0;color:var(--muted)}
+.ava{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font:700 1.3rem var(--hf);color:#fff;margin-bottom:14px}
+.art{display:flex;flex-direction:column}
+.art time{font-size:.85rem;color:var(--muted)}
+.art a{font-weight:700;color:var(--mint);margin-top:auto;text-decoration:none}
+.art details summary{cursor:pointer;font-weight:700;color:var(--mint)}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+textarea{min-height:130px;resize:vertical}
+.err{color:#C62F3B;font-size:.9rem;min-height:1.2em;margin:4px 0 0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#FF8A94}}
+.ok{display:none;background:var(--mint);color:#04211e;padding:16px;border-radius:10px;font-weight:700;margin-top:18px}
+.info p{margin-bottom:.4em}
+footer{background:var(--navy);color:#C5D2E8;padding:36px 0 calc(36px + env(safe-area-inset-bottom,0px));font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+@media(prefers-reduced-motion:no-preference){.hero h1{animation:rise .8s ease both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#FFB400"/><path d="M8 32V18h6v14M16 32V10h7v22M25 32V20h7v12" fill="#0E1F3E"/></svg>City Generation School</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#curriculum">Curriculum</a><a href="#facilitators">Facilitators</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div class="page" id="home">
+<div class="hero"><div class="wrap">
+<h1>Learning built for the generation growing up with AI.</h1>
+<p>City Generation School in Gulshan-e-Iqbal, Karachi, prepares students to think clearly, build confidently and lead with character.</p>
+<p><a class="btn" href="#contact">Book a school visit</a><a class="btn alt" href="#curriculum">See the curriculum</a></p>
+<div class="stats"><div><b>1:15</b><span>Facilitator to student ratio</span></div><div><b>AI</b><span>Taught from the early years</span></div><div><b>13-D/2</b><span>Gulshan-e-Iqbal, Karachi</span></div></div>
+</div>
+<svg class="sky" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#17335F" d="M0 150V95h60V60h50v40h40V30h55v70h50V75h45v75zM420 150V80h50V45h40v35h35V20h60v60h45V90h50v60zM780 150V70h45V40h50v40h40V55h55v45h50V35h60v115z"/><path fill="var(--bg)" d="M0 150V125h1200v25z"/></svg>
+</div>
+
+<section><div class="wrap two">
+<div><h2>About our school</h2>
+<p>City Generation School is a modern school in the heart of Gulshan-e-Iqbal. We combine a strong academic foundation with the skills children need now: critical thinking, communication, digital fluency and responsible use of AI.</p>
+<p>Our classrooms are small, our facilitators know every child by name, and families are partners in every step.</p></div>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="card"><h3>Our mission</h3><p>Raise confident, ethical learners who can solve real problems for their city.</p></div>
+<div class="card"><h3>Our approach</h3><p>Project-based learning, guided by facilitators rather than lectures alone.</p></div>
+</div></div></section>
+
+<section class="ai"><div class="wrap">
+<h2>AI education from day one</h2>
+<p>Children will work alongside AI for their entire lives. We teach them to understand it, question it and use it well.</p>
+<div class="grid">
+<div class="card"><h3>AI literacy</h3><p>How machines learn, where they go wrong, and why human judgment still matters.</p></div>
+<div class="card"><h3>Creative coding</h3><p>Students build games, apps and simple AI models, starting with block coding and moving to Python.</p></div>
+<div class="card"><h3>Safe and ethical use</h3><p>Privacy, honesty and fact-checking, so students use AI to learn rather than to copy.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Student development</h2>
+<div class="grid">
+<div class="card"><span class="tag">Mind</span><h3>Academic strength</h3><p>Core subjects taught for deep understanding, with regular progress reviews shared with parents.</p></div>
+<div class="card"><span class="tag">Character</span><h3>Values and leadership</h3><p>Weekly circles, service projects and student-led assemblies build empathy and responsibility.</p></div>
+<div class="card"><span class="tag">Skills</span><h3>Future-ready habits</h3><p>Public speaking, teamwork, financial basics and time management, practiced in real projects.</p></div>
+<div class="card"><span class="tag">Wellbeing</span><h3>Sport and balance</h3><p>Daily movement, arts and quiet time keep children healthy and ready to learn.</p></div>
+</div></div></section>
+
+<section class="alt-bg"><div class="wrap">
+<h2>Articles for parents and students</h2>
+<div class="grid">
+<article class="card art"><time>Nov 2026</time><h3>How to talk to your child about AI homework help</h3><p>Three simple rules that keep AI a tutor, not a shortcut.</p>
+<details><summary>Read the key points</summary><p>Ask your child to explain the answer in their own words. Check any AI claim against a book or teacher. Agree on when AI is allowed before homework starts.</p></details></article>
+<article class="card art"><time>Oct 2026</time><h3>Why project-based learning works</h3><p>Students remember what they build. Here is how a unit on Karachi's water supply teaches science, maths and writing at once.</p>
+<details><summary>Read the key points</summary><p>Projects start with a real question, include a public presentation, and are assessed on process as well as the final result.</p></details></article>
+<article class="card art"><time>Sep 2026</time><h3>Building confidence in shy children</h3><p>Small, regular speaking moments do more than one big performance.</p>
+<details><summary>Read the key points</summary><p>Start with pair talk, then small groups, then the class. Praise effort and clarity, not volume.</p></details></article>
+</div></div></section>
+</div>
+
+<!-- CURRICULUM -->
+<div class="page" id="curriculum">
+<div class="hero"><div class="wrap" style="padding-bottom:60px"><h1>A curriculum that grows with your child.</h1><p>Strong foundations in core subjects, with AI, creativity and character woven through every year.</p></div></div>
+<section><div class="wrap two">
+<div><h2>Learning stages</h2>
+<ul class="ladder">
+<li><strong>Early years</strong><span>Play-based literacy, numeracy and curiosity. Introduction to technology through unplugged games.</span></li>
+<li><strong>Primary</strong><span>English, Urdu, maths, science and Islamiyat. Block coding and "how do machines learn" projects.</span></li>
+<li><strong>Middle</strong><span>Deeper subject study, Python basics, data and AI ethics, and a yearly community project.</span></li>
+<li><strong>Lower secondary</strong><span>Exam preparation with mentoring, AI-assisted research skills and career exploration.</span></li>
+</ul></div>
+<div><h2>Core subjects</h2>
+<p><span class="pill">English</span><span class="pill">Urdu</span><span class="pill">Mathematics</span><span class="pill">Science</span><span class="pill">Islamiyat</span><span class="pill">Social studies</span><span class="pill">Computer science</span><span class="pill">Art</span><span class="pill">Physical education</span></p>
+<h2 style="margin-top:32px">Student development track</h2>
+<p>Every student has a mentor, a personal growth plan and a portfolio of work. Parents meet the mentor each term to review progress and set goals.</p></div>
+</div></section>
+<section class="ai"><div class="wrap"><h2>The AI education pathway</h2>
+<div class="grid">
+<div class="card"><h3>Understand</h3><p>What AI is, how data trains it, and where it makes mistakes.</p></div>
+<div class="card"><h3>Build</h3><p>Students create chatbots, image classifiers and simple apps for school problems.</p></div>
+<div class="card"><h3>Question</h3><p>Bias, privacy and fairness discussions in every grade.</p></div>
+<div class="card"><h3>Apply</h3><p>Use AI tools to research, plan and create, with teacher guidance and clear rules.</p></div>
+</div></div></section>
+</div>
+
+<!-- FACILITATORS -->
+<div class="page" id="facilitators">
+<div class="hero"><div class="wrap" style="padding-bottom:60px"><h1>Meet our facilitators.</h1><p>We call our teachers facilitators because they guide students to find answers, not just receive them.</p></div></div>
+<section><div class="wrap"><div class="grid">
+<div class="card"><div class="ava" style="background:#17A99B">AK</div><h3>Ayesha Khan</h3><p><strong>Head of School</strong><br>M.Ed., 15 years in leadership and curriculum design. Leads our learning vision.</p></div>
+<div class="card"><div class="ava" style="background:#3F5FBF">BH</div><h3>Bilal Hussain</h3><p><strong>Lead, AI and Computer Science</strong><br>BS Computer Science. Builds hands-on coding and AI projects for young learners.</p></div>
+<div class="card"><div class="ava" style="background:#C77B00">SF</div><h3>Sana Farooq</h3><p><strong>Primary Lead, English and Humanities</strong><br>Specialist in early literacy and storytelling-based learning.</p></div>
+<div class="card"><div class="ava" style="background:#8B4FB8">ZA</div><h3>Zeeshan Ali</h3><p><strong>Mathematics and Science</strong><br>Turns abstract ideas into experiments and real-world problems.</p></div>
+<div class="card"><div class="ava" style="background:#C23B5A">MR</div><h3>Maria Raza</h3><p><strong>Student Development and Counselling</strong><br>Runs mentoring, wellbeing and leadership programmes.</p></div>
+<div class="card"><div class="ava" style="background:#2E7D5B">UN</div><h3>Usman Naeem</h3><p><strong>Arts, Sport and Activities</strong><br>Builds creativity, teamwork and healthy habits outside the classroom.</p></div>
+</div></div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="contact">
+<div class="hero"><div class="wrap" style="padding-bottom:60px"><h1>Visit us in Gulshan-e-Iqbal.</h1><p>Tell us about your child and we will arrange a school tour and a conversation with our team.</p></div></div>
+<section><div class="wrap two">
+<form id="f" novalidate>
+<h2>Send us a message</h2>
+<label for="n">Parent or guardian name</label><input id="n" autocomplete="name" required><p class="err" id="en"></p>
+<label for="e">Email</label><input id="e" type="email" autocomplete="email" required><p class="err" id="ee"></p>
+<label for="p">Phone</label><input id="p" type="tel" autocomplete="tel" placeholder="03XX XXXXXXX"><p class="err" id="ep"></p>
+<label for="g">Child's grade of interest</label>
+<select id="g"><option>Early years</option><option>Primary</option><option>Middle</option><option>Lower secondary</option></select>
+<label for="m">Message</label><textarea id="m" required></textarea><p class="err" id="em"></p>
+<button class="btn" type="submit" style="margin-top:14px">Send message</button>
+<div class="ok" id="ok" role="status"></div>
+</form>
+<div class="info">
+<h2>Find the school</h2>
+<div class="card"><h3>City Generation School</h3>
+<p>Block 13-D/2, Gulshan-e-Iqbal<br>Karachi, Sindh, Pakistan</p>
+<p><strong>Phone:</strong> 021-0000-0000</p>
+<p><strong>Email:</strong> info@citygenerationschool.edu.pk</p>
+<p><strong>Office hours:</strong> Monday to Friday, 8:00 am to 3:00 pm</p>
+<p><a href="https://www.google.com/maps/search/?api=1&query=Block+13-D/2+Gulshan-e-Iqbal+Karachi" target="_blank" rel="noopener" style="color:var(--mint);font-weight:700">Open in Google Maps</a></p></div>
+</div></div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+<div><strong style="color:#fff">City Generation School</strong><br>Block 13-D/2, Gulshan-e-Iqbal, Karachi</div>
+<div>© 2026 City Generation School. All rights reserved.</div>
+</div></footer>
+
+<script>
+(function(){
+var names=['home','curriculum','facilitators','contact'];
+function route(){
+var h=(location.hash||'#home').slice(1);if(names.indexOf(h)<0)h='home';
+names.forEach(function(n){document.getElementById(n).classList.toggle('on',n===h)});
+document.querySelectorAll('nav a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+var f=document.getElementById('f');
+f.addEventListener('submit',function(ev){
+ev.preventDefault();
+var n=f.n.value.trim(),e=f.e.value.trim(),p=f.p.value.trim(),m=f.m.value.trim(),bad=false;
+function set(id,t){document.getElementById(id).textContent=t;if(t)bad=true}
+set('en',n?'':'Enter your name.');
+set('ee',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)?'':'Enter a valid email address.');
+set('ep',!p||/^[0-9+\-\s]{9,15}$/.test(p)?'':'Enter a valid phone number.');
+set('em',m.length>=10?'':'Write at least 10 characters.');
+var ok=document.getElementById('ok');
+if(bad){ok.style.display='none';return}
+ok.textContent='Thank you, '+n.split(' ')[0]+'. We have received your message and will reply within two working days.';
+ok.style.display='block';f.reset();
+});
+})();
+</script>
+</body>
+</html>
